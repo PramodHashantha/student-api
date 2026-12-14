@@ -32,7 +32,7 @@ class StudentControllerTest {
 
     @Test
     void createReturns201WithSavedStudent() {
-        Student input = new Student("Kamal Silva", "kamal@example.com", "Software Engineering");
+        StudentRequest input = new StudentRequest("Kamal Silva", "kamal@example.com", "Software Engineering");
         Student saved = new Student("Kamal Silva", "kamal@example.com", "Software Engineering");
         saved.setId(1L);
         when(repository.save(any(Student.class))).thenReturn(saved);
@@ -78,7 +78,7 @@ class StudentControllerTest {
         when(repository.findById(3L)).thenReturn(Optional.of(existing));
         when(repository.save(existing)).thenReturn(existing);
 
-        Student result = controller.update(3L, new Student("New", "new@example.com", "New course"));
+        Student result = controller.update(3L, new StudentRequest("New", "new@example.com", "New course"));
 
         assertThat(result.getName()).isEqualTo("New");
         assertThat(result.getEmail()).isEqualTo("new@example.com");

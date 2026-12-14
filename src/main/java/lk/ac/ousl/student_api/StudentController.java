@@ -34,8 +34,8 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<Student> create(@Valid @RequestBody Student student) {
-        student.setId(null); // the database assigns the id
+    public ResponseEntity<Student> create(@Valid @RequestBody StudentRequest request) {
+        Student student = new Student(request.name(), request.email(), request.course());
         Student saved = repository.save(student);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
@@ -51,11 +51,11 @@ public class StudentController {
     }
 
     @PutMapping("/{id}")
-    public Student update(@PathVariable Long id, @Valid @RequestBody Student input) {
+    public Student update(@PathVariable Long id, @Valid @RequestBody StudentRequest request) {
         Student existing = findOrThrow(id);
-        existing.setName(input.getName());
-        existing.setEmail(input.getEmail());
-        existing.setCourse(input.getCourse());
+        existing.setName(request.name());
+        existing.setEmail(request.email());
+        existing.setCourse(request.course());
         return repository.save(existing);
     }
 
