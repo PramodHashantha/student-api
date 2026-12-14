@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: student-api
+
+  # Connection to Amazon RDS PostgreSQL.
+  # No secrets in this file: the values come from environment variables
+  # passed to the container with "docker run --env-file".
+  datasource:
+    url: "jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME:studentdb}?sslmode=${DB_SSL_MODE:verify-full}&sslrootcert=${DB_SSL_ROOT_CERT:/app/certs/global-bundle.pem}"
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update        # creates/updates the "students" table on startup
+    open-in-view: false
+
+server:
+  port: 8080
+
+# Spring Boot Actuator: expose only health and info over HTTP.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-components: always   # shows {"components":{"db":{"status":"UP"}}}

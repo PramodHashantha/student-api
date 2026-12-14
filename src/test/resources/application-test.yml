@@ -1,0 +1,12 @@
+# Used only by the unit tests (locally and in GitHub Actions).
+# The pipeline cannot reach the private RDS database, so tests use
+# an in-memory H2 database instead.
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
