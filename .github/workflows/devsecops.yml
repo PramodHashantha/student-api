@@ -5,12 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:        # also allows a manual run from the Actions tab
 
-# Least privilege for the GitHub token.
-# id-token: write lets the workflow get an OIDC token to log in to AWS
-# without storing any AWS access keys in GitHub.
+# Least privilege for the GitHub token: read-only access to the repository.
 permissions:
   contents: read
-  id-token: write
 
 env:
   AWS_REGION: ${{ vars.AWS_REGION }}
@@ -117,10 +114,13 @@ jobs:
           name: trivy-report
           path: trivy-report.txt
 
-      - name: Log in to AWS with OIDC (no stored keys)
+      # Dedicated IAM user "github-actions-ecr" that can only push to the
+      # student-api ECR repository. Keys are stored as encrypted GitHub secrets.
+      - name: Log in to AWS
         uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Log in to Amazon ECR
