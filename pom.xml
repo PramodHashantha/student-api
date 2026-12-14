@@ -15,6 +15,11 @@
 	<description>Student Management REST API on AWS (EC2 + RDS PostgreSQL)</description>
 	<properties>
 		<java.version>17</java.version>
+		<!-- SonarCloud project (not secret; the token is a GitHub secret) -->
+		<sonar.organization>pramodhashantha</sonar.organization>
+		<sonar.projectKey>PramodHashantha_student-api</sonar.projectKey>
+		<sonar.host.url>https://sonarcloud.io</sonar.host.url>
+		<sonar.coverage.jacoco.xmlReportPaths>target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
 	</properties>
 	<dependencies>
 		<dependency>
